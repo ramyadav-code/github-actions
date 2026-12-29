@@ -14,4 +14,5 @@ jobs:
       - name: validate js file
         run: test -f script.js && echo "script.js file exists" || echo "script.js file does not exist"
 
-      
+      - name: validate js file
+        run: node --check script.js || echo "script.js file has syntax errors"
