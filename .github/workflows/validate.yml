@@ -1,0 +1,17 @@
+name: Validate Files
+on: push
+jobs:
+  validate-file:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      
+      - name: validate html file
+        run: test -f index.html && echo "index.html file exists" || echo "index.html file does not exist"
+
+      - name: validate js file
+        run: test -f script.js && echo "script.js file exists" || echo "script.js file does not exist"
+
+      
